@@ -18,7 +18,7 @@ class Downloader:
     def select_directory(self):
         self.path.set(filedialog.askdirectory())
 
-    def _download_thread(self, quality: str = 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best') -> None:
+    def _download_thread(self, quality: str) -> None:
         opts = {
             'format': quality,
             'outtmpl': f'{self.path.get()}/%(title)s.%(ext)s',
